@@ -17,19 +17,50 @@
       border-radius: 8px;
       padding: 20px;
     }
-    button {
+    input, button {
       padding: 10px 16px;
-      cursor: pointer;
+      margin-top: 10px;
+      display: block;
+      width: 100%;
+      box-sizing: border-box;
     }
   </style>
 </head>
 <body>
   <main class="box">
     <h1>التحقق من المنتج</h1>
-    <p id="status">جاري التحميل...</p>
+    <input type="text" id="productCode" placeholder="أدخل كود المنتج هنا (مثلاً: PERFUME-12345)" />
     <button id="checkBtn" type="button">تحقق الآن</button>
+    <p id="status" style="margin-top: 16px; font-weight: bold;"></p>
   </main>
 
-  <script src="./app.js" defer></script>
+  <script>
+    const validCodes = {
+      "PERFUME-12345": { name: "عطر الملكي الفاخر - 100 مل", batch: "B-9841", date: "2026-01-15" },
+      "LUX-99887": { name: "عطر الياسمين العتيق - 75 مل", batch: "B-4420", date: "2025-11-20" },
+      "ROSE-77788": { name: "عطر العود الملكي - 50 مل", batch: "B-1102", date: "2026-03-10" }
+    };
+
+    document.getElementById("checkBtn").addEventListener("click", () => {
+      const inputVal = document.getElementById("productCode").value.trim().toUpperCase();
+      const statusEl = document.getElementById("status");
+
+      if (!inputVal) {
+        statusEl.textContent = "❌ الرجاء إدخال كود المنتج أولاً.";
+        statusEl.style.color = "red";
+        return;
+      }
+
+      const product = validCodes[inputVal];
+      if (!product) {
+        statusEl.textContent = "❌ عذراً، هذا الكود غير مسجل أو غير صحيح.";
+        statusEl.style.color = "red";
+        return;
+      }
+
+      statusEl.style.color = "green";
+      statusEl.innerHTML = `✅ منتج أصلي وموثوق<br>الاسم: <strong>${product.name}</strong><br>رقم التشغيلة: ${product.batch}<br>تاريخ الإنتاج: ${product.date}`;
+    });
+  </script>
 </body>
 </html>
