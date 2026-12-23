@@ -34,33 +34,6 @@
     <p id="status" style="margin-top: 16px; font-weight: bold;"></p>
   </main>
 
-  <script>
-    const validCodes = {
-      "PERFUME-12345": { name: "عطر الملكي الفاخر - 100 مل", batch: "B-9841", date: "2026-01-15" },
-      "LUX-99887": { name: "عطر الياسمين العتيق - 75 مل", batch: "B-4420", date: "2025-11-20" },
-      "ROSE-77788": { name: "عطر العود الملكي - 50 مل", batch: "B-1102", date: "2026-03-10" }
-    };
-
-    document.getElementById("checkBtn").addEventListener("click", () => {
-      const inputVal = document.getElementById("productCode").value.trim().toUpperCase();
-      const statusEl = document.getElementById("status");
-
-      if (!inputVal) {
-        statusEl.textContent = "❌ الرجاء إدخال كود المنتج أولاً.";
-        statusEl.style.color = "red";
-        return;
-      }
-
-      const product = validCodes[inputVal];
-      if (!product) {
-        statusEl.textContent = "❌ عذراً، هذا الكود غير مسجل أو غير صحيح.";
-        statusEl.style.color = "red";
-        return;
-      }
-
-      statusEl.style.color = "green";
-      statusEl.innerHTML = `✅ منتج أصلي وموثوق<br>الاسم: <strong>${product.name}</strong><br>رقم التشغيلة: ${product.batch}<br>تاريخ الإنتاج: ${product.date}`;
-    });
-  </script>
+  <script src="./app.js" type="module" defer></script>
 </body>
 </html>
